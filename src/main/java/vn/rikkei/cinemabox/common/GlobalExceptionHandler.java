@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import vn.rikkei.cinemabox.booking.BookingService;
 
 /**
  * Xử lý lỗi tập trung: chuyển exception thành ApiError.
@@ -27,6 +28,18 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiError> handleNotFound(ResourceNotFoundException ex, HttpServletRequest req) {
         return build(HttpStatus.NOT_FOUND, "NOT_FOUND", ex.getMessage(), req, List.of());
+    }
+
+    /** Số ghế không đủ. */
+    @ExceptionHandler(BookingService.NotEnoughSeatsException.class)
+    public ResponseEntity<ApiError> handleNotEnoughSeats(BookingService.NotEnoughSeatsException ex, HttpServletRequest req) {
+        return build(HttpStatus.CONFLICT, "NOT_ENOUGH_SEATS", ex.getMessage(), req, List.of());
+    }
+
+    /** Thanh toán bị từ chối. */
+    @ExceptionHandler(BookingService.FailedPaymentException.class)
+    public ResponseEntity<ApiError> handlePaymentFailed(BookingService.FailedPaymentException ex, HttpServletRequest req) {
+        return build(HttpStatus.PAYMENT_REQUIRED, "PAYMENT_FAILED", ex.getMessage(), req, List.of());
     }
 
     /** Gọi tới đường dẫn không có endpoint nào. */

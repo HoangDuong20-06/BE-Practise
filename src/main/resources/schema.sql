@@ -54,3 +54,5 @@ CREATE TABLE bookings (
     CONSTRAINT fk_bookings_customer FOREIGN KEY (customer_id) REFERENCES customers (id),
     CONSTRAINT fk_bookings_showtime FOREIGN KEY (showtime_id) REFERENCES showtimes (id)
 );
+ALTER TABLE bookings ADD CONSTRAINT chk_bookings_quantity CHECK (quantity >= 1 AND quantity <= 10);
+ALTER TABLE showtimes ADD CONSTRAINT chk_showtimes_available_seats CHECK (available_seats >= 0);
